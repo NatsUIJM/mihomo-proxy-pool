@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Example subscription refresh script (atomic replace; unchanged files preserve mtime).
+# Copy to scripts/refresh-sources.sh and fill in your own Clash YAML subscription URLs.
+set -euo pipefail
+
+CLASH_DIR="${CLASH_DIR:-$HOME/.config/clash}"
+mkdir -p "$CLASH_DIR"
+
+# Format: "<local_filename>|<subscription_url>"
+SOURCES=(
+  # "provider_a.yaml|https://example.com/your-clash-subscription-a.yaml"
+  # "provider_b.yaml|https://example.com/your-clash-subscription-b.yaml"
+)
+
+for item in "${SOURCES[@]}"; do
+  name="${item%%|*}"
+  url="${item#*|}"
+  tmp="$CLASH_DIR/.${name}.tmp"
+  if ! curl -sfL --max-time 90 "$url" -o "$tmp" || [ ! -s "$tmp" ]; then
+    rm -f "$tmp"
+    echo "$(date '+%F %T') FAIL $name"
+    continue
+  fi
+  if [ -f "$CLASH_DIR/$name" ] && cmp -s "$tmp" "$CLASH_DIR/$name"; then
+    rm -f "$tmp"
+    echo "$(date '+%F %T') unchanged $name"
+  else
+    mv -f "$tmp" "$CLASH_DIR/$name"
+    echo "$(date '+%F %T') updated $name ($(wc -c < "$CLASH_DIR/$name")B)"
+  fi
+done

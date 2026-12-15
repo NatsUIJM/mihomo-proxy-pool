@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Replace __HOME__ and __LABEL__, copy to ~/Library/LaunchAgents/__LABEL__.plist, then:
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/__LABEL__.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>__LABEL__</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__HOME__/bin/mihomo</string>
+    <string>-d</string>
+    <string>__HOME__/.config/mihomo</string>
+    <string>-f</string>
+    <string>__HOME__/.config/mihomo/runtime.yaml</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__HOME__/.config/mihomo</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>__HOME__/.config/mihomo/mihomo.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/.config/mihomo/mihomo.log</string>
+</dict>
+</plist>

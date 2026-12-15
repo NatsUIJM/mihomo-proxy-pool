@@ -1,0 +1,8 @@
+# Place your Clash subscription YAML files under ~/.config/clash/
+# Copy this file to sources.txt (gitignored). One filename per line.
+# Optional second column: max nodes sampled per source (default: 64).
+#
+# Example:
+# provider_a.yaml 64
+# provider_b.yaml 32
+config.yaml 64
